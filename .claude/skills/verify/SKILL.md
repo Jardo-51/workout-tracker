@@ -21,14 +21,12 @@ The flake exposes a playwright shell (top-level `playwright` output, works with
 `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS`.
 
 **Gotcha: version pinning.** The npm `playwright-core` version must match the
-nixpkgs `playwright-driver` browser revisions or launch fails with
-"Executable doesn't exist". Check with:
+`playwright-driver` browser revisions of the flake's pinned
+`nixpkgs-playwright` input or launch fails with "Executable doesn't exist".
+Use the same version as `@playwright/test` in `package.json` (the two are
+pinned together).
 
-```bash
-nix eval --raw 'github:NixOS/nixpkgs/nixos-26.05#playwright-driver.version'
-```
-
-then `pnpm add playwright-core@<that version>` in a scratch dir (NOT the repo)
+Then `pnpm add playwright-core@<that version>` in a scratch dir (NOT the repo)
 and run scripts via:
 
 ```bash

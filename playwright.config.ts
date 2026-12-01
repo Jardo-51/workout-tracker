@@ -12,13 +12,13 @@ const BASE_URL = `http://127.0.0.1:${PORT}`
  *
  *     nix develop .#playwright -c pnpm test:e2e
  *
- * The shell exports `PLAYWRIGHT_BROWSERS_PATH` at the nixpkgs
- * `playwright-driver.browsers` derivation, which pins one set of browser
- * revisions. `@playwright/test` is therefore pinned exactly (no caret) to the
+ * The shell exports `PLAYWRIGHT_BROWSERS_PATH` at the browsers of
+ * `playwright-driver` from the flake's pinned `nixpkgs-playwright` input, which
+ * pins one set of browser revisions. `@playwright/test` is therefore pinned exactly (no caret) to the
  * matching version — bump the two together, or a launch fails with
- * "Executable doesn't exist". Check what nixpkgs has with:
+ * "Executable doesn't exist". Check what a nixpkgs revision has with:
  *
- *     nix eval --raw 'github:NixOS/nixpkgs/nixos-26.05#playwright-driver.version'
+ *     nix eval --raw 'github:NixOS/nixpkgs/<revision>#playwright-driver.version'
  *
  * See e2e-tests/README.md for the Etesync server the sync tests want.
  */

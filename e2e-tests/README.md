@@ -15,8 +15,8 @@ shell in `flake.nix`:
 nix develop .#playwright -c pnpm test:e2e
 ```
 
-That shell exports `PLAYWRIGHT_BROWSERS_PATH` (at `playwright-driver.browsers`)
-and `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS`. Outside it, a run fails with
+That shell exports `PLAYWRIGHT_BROWSERS_PATH` (at the browsers of
+`playwright-driver` from the pinned `nixpkgs-playwright` input) and `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS`. Outside it, a run fails with
 *"Executable doesn't exist"*.
 
 CI runs them the same way (`.github/workflows/e2e-tests.yml`), so the binary
@@ -33,12 +33,14 @@ pnpm test:e2e:report                                       # last HTML report
 
 ### Keeping the versions in step
 
-`playwright-driver.browsers` pins one set of browser revisions, and
-`@playwright/test` in `package.json` is pinned exactly (no caret) to match.
-Bump them together:
+The `nixpkgs-playwright` input in `flake.nix` is pinned to one nixpkgs
+revision, which pins one set of browser revisions, and `@playwright/test` in
+`package.json` is pinned exactly (no caret) to match. Bump them together: point
+`nixpkgs-playwright` at a nixpkgs revision with the wanted `playwright-driver`,
+then
 
 ```sh
-nix eval --raw 'github:NixOS/nixpkgs/nixos-26.05#playwright-driver.version'
+nix eval --raw 'github:NixOS/nixpkgs/<that revision>#playwright-driver.version'
 pnpm add -D @playwright/test@<that version>
 ```
 
